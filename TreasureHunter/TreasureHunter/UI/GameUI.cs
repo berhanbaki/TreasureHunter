@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Runtime.ConstrainedExecution;
 using System.Text;
 using TreasureHunter.Models;
 
@@ -38,6 +39,25 @@ namespace TreasureHunter.UI
             Console.ForegroundColor = ConsoleColor.Green;
             Console.WriteLine($"HEALTH: {player.Health} / 100 HP");
             int filledBars = player.Health / 5;
+            string playerStatus = "HEALTHY";
+
+            if (player.Health >= 70)
+            {
+                playerStatus = "HEALTHY";
+            }
+            else if (player.Health >= 40)
+            {
+                playerStatus = "INJURED";
+            }
+            else if (player.Health >= 1)
+            {
+                playerStatus = "CRITICAL";
+            }
+            else
+            {
+                playerStatus = "DEAD";
+            }
+
             Console.SetCursorPosition(85, 8);
 
             for (int i = 0; i < 20; i++)
@@ -54,7 +74,34 @@ namespace TreasureHunter.UI
                 }
             }
 
+            Console.SetCursorPosition(85, 10);
+            if (playerStatus == "HEALTHY")
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+            }
+            else if (playerStatus == "INJURED")
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+            }
+            else if (playerStatus == "CRITICAL")
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+            }
+            else
+            {
+                Console.ForegroundColor = ConsoleColor.DarkRed;
+            }
             
+            Console.WriteLine($"STATUS: {playerStatus}");
+
+            Console.SetCursorPosition(85, 12);
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"SCORE: {player.Score}");
+            Console.SetCursorPosition(85, 14);
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"TREASURES FOUND: {player.TreasureFound}");
+
+
 
             Console.ResetColor();
 
