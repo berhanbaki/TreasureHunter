@@ -10,19 +10,24 @@ namespace TreasureHunter.Game
         private const int Columns = 20;
 
         private char[,] grid;
+        private char[,] visibleGrid;
         private Random random = new Random();
 
         public Map()
         {
             grid = new char[Rows, Columns];
+            visibleGrid = new char[Rows, Columns];
 
             for (int row = 0; row < Rows; row++)
             {
                 for (int col = 0; col < Columns; col++)
                 {
                     grid[row, col] = '#';
+                    visibleGrid[row,col]= '#';
                 }
             }
+            visibleGrid[0, 0] = '@';
+            grid[0,0]= 'S';
 
             PlaceRandomSymbol('$', 30);
             PlaceRandomSymbol('X', 30);
@@ -44,6 +49,12 @@ namespace TreasureHunter.Game
                 grid[randomRow, randomCol] = symbol;
             }
         }
+        public void UpdatePlayerPosition(int oldRow,int oldColumn,int newRow,int newColumn)
+        {
+            visibleGrid[oldRow, oldColumn] = '#';
+            visibleGrid[newRow, newColumn] = '@';
+
+        }
 
         public void Display()
         {
@@ -53,7 +64,7 @@ namespace TreasureHunter.Game
 
                 for (int col = 0; col < Columns; col++)
                 {
-                    Console.Write(grid[row, col] + " ");
+                    Console.Write(visibleGrid[row, col] + " ");
                 }
 
                 Console.WriteLine();

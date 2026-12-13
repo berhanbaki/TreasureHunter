@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
 
 namespace TreasureHunter.Models
@@ -10,6 +11,9 @@ namespace TreasureHunter.Models
         public int Health { get; private set; }
         public int Score { get; private set; }
         public int TreasureFound { get; private set; }
+        public int Row { get; private set; }
+        public int Column { get; private set; }
+            
 
         public Player(string name)
         {
@@ -17,6 +21,8 @@ namespace TreasureHunter.Models
             Health = 100;
             Score = 0;
             TreasureFound = 0;
+            Row = 0;
+            Column = 0;
         }
         public bool TakeDamage(int damage){
             if (damage <= 0)
@@ -48,6 +54,11 @@ namespace TreasureHunter.Models
         public  void FindTreasure()
         {
             TreasureFound+= 1;
+        }
+        public void Move(int newRow,int newColumn)
+        {
+            Row = newRow;
+            Column = newColumn;
         }
         
 
