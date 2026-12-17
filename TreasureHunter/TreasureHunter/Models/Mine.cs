@@ -5,6 +5,7 @@ using System.Diagnostics.Contracts;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using TreasureHunter.Models;
+using System.Text.Json.Serialization;
 
 namespace TreasureHunter.Models
 {
@@ -20,6 +21,15 @@ namespace TreasureHunter.Models
             IsExploded = false;
             Row = row;
             Column = column;
+        }
+        [JsonConstructor]
+        public Mine(int damage,int row,int column,bool isExploded)
+        {
+            Damage = damage;
+            Row = row;
+            Column = column;
+            IsExploded = isExploded;
+
         }
         public void Explode()
         {

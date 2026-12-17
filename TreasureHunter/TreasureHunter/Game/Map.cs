@@ -37,6 +37,24 @@ namespace TreasureHunter.Game
             PlaceRandomSymbol('$', 30);
             PlaceRandomSymbol('X', 30);
         }
+        public Map(SaveData saveData)
+        {
+            grid = new char[Rows, Columns];
+            visibleGrid = new char[Rows, Columns];
+            dugGrid = new bool[Rows, Columns];
+            for(int row = 0; row < Rows; row++)
+            {
+                
+                for (int col = 0; col < Columns; col++)
+                {
+                    int index = row * Columns + col;
+                    grid[row, col] = saveData.Grid[index];
+                    visibleGrid[row, col] = saveData.VisibleGrid[index];
+                    dugGrid[row, col] = saveData.DugGrid[index];
+                }
+            }
+            mines = new List<Mine>(saveData.Mines);
+        }
         
 
         private void PlaceRandomSymbol(char symbol, int count)
@@ -114,6 +132,60 @@ namespace TreasureHunter.Game
             int remaining = 30 - GetExplodedMineCount();
             return remaining;
 
+        }
+        public char[] ConvertGridToArray()
+        {
+            char[] convertedGrid = new char[Rows * Columns];
+            for(int row = 0; row < Rows; row++)
+            {
+                for(int col = 0; col < Columns; col++)
+                {
+                    int index = row * Columns + col;
+                    convertedGrid[index] = grid[row, col];
+                }
+            }
+            return convertedGrid;
+        }
+        public char[] ConvertVisibleGridToArray()
+        {
+            char[] convertedVisibleGrid = new char[Rows * Columns];
+            for (int row = 0; row < Rows; row++)
+            {
+                for (int col = 0; col < Columns; col++)
+                {
+                    int index = row * Columns + col;
+                    convertedVisibleGrid[index] = visibleGrid[row, col];
+                }
+            }
+            return convertedVisibleGrid;
+        }
+        public bool[] ConvertDugGridToArray()
+        {
+            bool[] convertedDugGrid = new bool[Rows * Columns];
+            for (int row = 0; row < Rows; row++)
+            {
+                for (int col = 0; col < Columns; col++)
+                {
+                    int index = row * Columns + col;
+                    convertedDugGrid[index] = dugGrid[row, col];
+                }
+            }
+            return convertedDugGrid;
+        }
+        public SaveData CreateSaveData(Player player)
+        {
+            SaveData saveData = new SaveData();
+            saveData.Name = player.Name;
+            saveData.Health = player.Health;
+            saveData.Score = player.Score;
+            saveData.TreasureFound = player.TreasureFound;
+            saveData.Row = player.Row;
+            saveData.Column = player.Column;
+            saveData.Grid = ConvertGridToArray();
+            saveData.VisibleGrid = ConvertVisibleGridToArray();
+            saveData.DugGrid = ConvertDugGridToArray();
+            saveData.Mines = new List<Mine>(mines);
+            return saveData;
         }
         public void Display()
         {

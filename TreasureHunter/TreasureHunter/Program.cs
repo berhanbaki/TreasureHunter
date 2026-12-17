@@ -10,9 +10,56 @@ namespace TreasureHunter
     {
         static void Main(string[] args)
         {
+            MainMenu menu = new MainMenu();
+            menu.DisplayMenu();
+
+            int selectedOption = menu.HandleMenuInput();
+
+            SaveManager saveManager = new SaveManager();
             GameUI gameui = new GameUI();
-            Player player = new Player("Berhan");
-            Map map = new Map();
+
+            Player player;
+            Map map;
+
+            switch (selectedOption)
+            {
+                case 0:
+                    player = new Player("Berhan");
+                    map = new Map();
+                    break;
+
+                case 1:
+                    {
+                        SaveData? saveData = saveManager.LoadGame();
+
+                        if (saveData == null)
+                        {
+                            Console.WriteLine("No saved game found!");
+                            Console.WriteLine("Press any key to exit...");
+                            Console.ReadKey();
+                            return;
+                        }
+
+                        player = new Player(
+                            saveData.Name,
+                            saveData.Health,
+                            saveData.Score,
+                            saveData.TreasureFound,
+                            saveData.Row,
+                            saveData.Column);
+
+                        map = new Map(saveData);
+                        break;
+                    }
+
+                case 4:
+                    return;
+
+                default:
+                    return;
+            }
+
+            Console.Clear();
 
             gameui.DisplayLeftPanel();
             gameui.DisplayStats(player, map);
@@ -44,6 +91,16 @@ namespace TreasureHunter
                     case ConsoleKey.D:
                         newCol = player.Column + 1;
                         break;
+                    case ConsoleKey.F5:
+                        SaveData saveData = map.CreateSaveData(player);
+                        saveManager.SaveGame(saveData);
+
+                        Console.SetCursorPosition(85, 15);
+                        Console.ForegroundColor = ConsoleColor.Green;
+                        Console.WriteLine("GAME SAVED!");
+                        Console.ResetColor();
+
+                        continue;
 
                     case ConsoleKey.Spacebar:
 
@@ -56,7 +113,9 @@ namespace TreasureHunter
                         }
                         else if (dugSymbol == 'X')
                         {
-                            Mine mine = map.GetMineAt(player.Row, player.Column);
+                            Mine mine = map.GetMineAt(
+                                player.Row,
+                                player.Column);
 
                             if (mine != null)
                             {
@@ -98,7 +157,11 @@ namespace TreasureHunter
 
                 player.Move(newRow, newCol);
 
-                map.UpdatePlayerPosition(oldRow, oldCol, newRow, newCol);
+                map.UpdatePlayerPosition(
+                    oldRow,
+                    oldCol,
+                    newRow,
+                    newCol);
 
                 map.Display();
             }

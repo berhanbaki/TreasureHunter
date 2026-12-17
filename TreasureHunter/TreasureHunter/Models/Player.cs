@@ -24,6 +24,16 @@ namespace TreasureHunter.Models
             Row = 0;
             Column = 0;
         }
+        public Player(string name, int health,int score,int treasureFound,int row,int column)
+        {
+            Name = name;
+            Health = health;
+            Score = score;
+            TreasureFound = treasureFound;
+            Row = row;
+            Column = column;
+
+        }
         public bool TakeDamage(int damage){
             if (damage <= 0)
             {
